@@ -1,0 +1,23 @@
+[workspace]
+members = ["architect", "sample"]
+resolver = "2"
+
+[workspace.package]
+authors = []
+edition = "2024"
+license-file = "LICENSE.md"
+rust-version = "1.85.0"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+opt-level = 3
+strip = "debuginfo"
+
+[workspace.dependencies]
+architect = { path = "architect", version = "=0.0.0", default-features = false }
+
+paste = { version = "^1", default-features = false }

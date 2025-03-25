@@ -1,0 +1,18 @@
+[package]
+name = "architect"
+version = "0.0.0"
+
+categories = ["development-tools::build-utils"]
+description = "A cargo interface for build scripts"
+repository = "https://github.com/QuantumShade/architect"
+
+authors.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+paste = { workspace = true }
