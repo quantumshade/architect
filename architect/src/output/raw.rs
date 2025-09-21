@@ -169,11 +169,14 @@ pub fn rustc_cfg(key: &str, value: Option<&str>) {
 ///
 /// The instruction can be used like this:
 ///
-///     // build.rs
-///     println!("cargo::rustc-check-cfg=cfg(foo, values(\"bar\"))");
-///     if foo_bar_condition {
-///         println!("cargo::rustc-cfg=foo=\"bar\"");
-///     }
+/// ```no_run
+/// # let foo_bar_condition = false;
+/// // build.rs
+/// println!("cargo::rustc-check-cfg=cfg(foo, values(\"bar\"))");
+/// if foo_bar_condition {
+///     println!("cargo::rustc-cfg=foo=\"bar\"");
+/// }
+/// ```
 ///
 /// Note that all possible cfgs should be defined, regardless of which cfgs are
 /// currently enabled. This includes all possible values of a given cfg name.
