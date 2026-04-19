@@ -1,19 +1,17 @@
 [package]
 name = "sample"
 version = "0.0.0"
-
-authors.workspace = true
-edition.workspace = true
 license-file.workspace = true
+
+edition.workspace = true
 rust-version.workspace = true
 
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
-[lints.rust]
-arithmetic_overflow = "forbid"
-unsafe_code = "forbid"
+[build-dependencies]
+architect = { workspace = true }
 
 [lints.clippy]
 arithmetic_side_effects = "forbid"
@@ -28,5 +26,6 @@ transmute_undefined_repr = "forbid"
 unchecked_duration_subtraction = "forbid"
 unwrap_used = "deny"
 
-[build-dependencies]
-architect = { workspace = true }
+[lints.rust]
+arithmetic_overflow = "forbid"
+unsafe_code = "forbid"

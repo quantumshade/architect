@@ -12,6 +12,8 @@
 //! > against library `bar`, you may want to make sure that library `bar`’s
 //! > [`cargo::rustc-link-lib`] instruction appears _after_ instructions to link
 //! > object `foo`.
+//! 
+//! [`cargo::rustc-link-lib`]: https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-link-lib
 
 /// The `rustc-link-arg` instruction tells Cargo to pass the [`-C link-arg=FLAG`
 /// option] to the compiler, but only when building supported targets
@@ -19,7 +21,6 @@
 /// highly platform specific. It is useful to set the shared library version or
 /// linker script.
 ///
-/// [`cargo::rustc-link-lib`]: https://doc.rust-lang.org/cargo/reference/build-scripts.html#rustc-link-lib
 /// [`-C link-arg=FLAG` option]: https://doc.rust-lang.org/rustc/codegen-options/index.html#link-arg
 pub fn rustc_link_arg(flag: &str) {
 	println!("cargo::rustc-link-arg={flag}");

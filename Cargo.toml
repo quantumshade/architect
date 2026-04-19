@@ -1,18 +1,18 @@
 [workspace]
-members = ["architect", "sample"]
 resolver = "2"
+members = ["architect", "sample"]
 
 [workspace.package]
-authors = []
-edition = "2024"
 license-file = "LICENSE.md"
+
+edition = "2024"
 rust-version = "1.85.0"
 
-[workspace.lints.rust]
-arithmetic_overflow = "forbid"
-missing_docs = "forbid"
-unsafe_code = "forbid"
-unused_doc_comments = "forbid"
+[workspace.dependencies]
+architect = { path = "architect", version = "=0.0.0", default-features = false }
+sample = { path = "sample", version = "=0.0.0", default-features = false }
+
+paste = { version = "^1", default-features = false }
 
 [workspace.lints.clippy]
 arithmetic_side_effects = "forbid"
@@ -27,14 +27,15 @@ transmute_undefined_repr = "forbid"
 unchecked_duration_subtraction = "forbid"
 unwrap_used = "forbid"
 
+[workspace.lints.rust]
+arithmetic_overflow = "forbid"
+missing_docs = "forbid"
+unsafe_code = "forbid"
+unused_doc_comments = "forbid"
+
 [profile.release]
-codegen-units = 1
-lto = "fat"
 opt-level = 3
-overflow-checks = true
 strip = "debuginfo"
-
-[workspace.dependencies]
-architect = { path = "architect", version = "=0.0.0", default-features = false }
-
-paste = { version = "^1", default-features = false }
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
