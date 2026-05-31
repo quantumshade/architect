@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["architect", "sample"]
+members = ["crates/*"]
 
 [workspace.package]
 license-file = "LICENSE.md"
@@ -9,8 +9,8 @@ edition = "2024"
 rust-version = "1.85.0"
 
 [workspace.dependencies]
-architect = { path = "architect", version = "=0.0.0", default-features = false }
-sample = { path = "sample", version = "=0.0.0", default-features = false }
+architect = { path = "crates/architect", version = "=0.0.0", default-features = false }
+sample = { path = "crates/sample", version = "=0.0.0", default-features = false }
 
 paste = { version = "^1", default-features = false }
 
